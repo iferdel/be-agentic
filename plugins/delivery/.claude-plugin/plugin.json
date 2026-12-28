@@ -1,0 +1,8 @@
+{
+  "name": "delivery",
+  "description": "Agent skills that take a software change from idea to reviewed pull request, with swappable trackers and git hosts.",
+  "author": {
+    "name": "iferdel"
+  },
+  "license": "MIT"
+}

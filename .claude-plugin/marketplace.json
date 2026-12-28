@@ -1,0 +1,16 @@
+{
+  "name": "agent-delivery-kit",
+  "owner": {
+    "name": "iferdel"
+  },
+  "metadata": {
+    "description": "Tool-agnostic workflow for delivering software with AI agents."
+  },
+  "plugins": [
+    {
+      "name": "delivery",
+      "source": "./plugins/delivery",
+      "description": "Agent skills that take a software change from idea to reviewed pull request, with swappable trackers and git hosts."
+    }
+  ]
+}
