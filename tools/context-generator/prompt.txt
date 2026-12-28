@@ -1,0 +1,16 @@
+Fill in the project context files in {{TARGET}}. Each file starts with a <!-- ROLE: ... --> block saying what belongs in it. Read all of them first.
+
+Then read this repo: agent instructions (AGENTS.md, CLAUDE.md or .github/copilot-instructions.md, whichever exist), the README, other documents, and the source files you need.
+
+If the repo has little or no code, the person is your source. Interview them before writing: ask at most three questions at a time, starting with who has the problem and what they do today, then what the first version must do, what it must not do, the limits (time, money, skills, required technology), and what could go wrong. For each expensive choice, offer two or three options with a recommendation, and let them decide. If the repo has code, ask only what it cannot tell you, such as the reasons behind a decision.
+
+Rules:
+- Never invent facts. Write "TODO:" followed by the question where something is unknown. If you cannot ask questions in this session, do that for every open question.
+- Mark what is not built yet as "planned", and what the person has not confirmed as "proposed".
+- If code and documents disagree, say so instead of choosing one silently.
+- ROLE blocks mention other files by number. If a file is not there, ignore the reference; put anything important in the closest file.
+- Keep it short. If a section does not apply, say so in one line.
+- Never copy secrets or personal data into these files.
+- You may rename a file, but keep its number. Remove each ROLE block and the other template comments once the file is filled in. Write README.md last.
+
+Finish by showing the person a short summary, the open questions, and anything they should confirm.

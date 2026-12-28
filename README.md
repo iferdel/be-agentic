@@ -1,8 +1,8 @@
-# agent-delivery-kit
+# be-agentic
 
 A workflow for delivering software with AI agents: plan, build, test, review, and open a pull request.
 
-**Status: early.** This is the basic structure. The `delivery` plugin has no skills yet.
+**Status: early.** The [context generator](tools/context-generator/README.md) works. The `delivery` plugin has no skills yet.
 
 ## Idea
 
@@ -16,7 +16,6 @@ A workflow for delivering software with AI agents: plan, build, test, review, an
 - GitHub pull requests
 - Independent review and a readiness check
 - An agent that investigates failed CI
-- A project context generator
 
 Jira and parallel agents come later. Linux and Windows are both supported targets.
 
@@ -25,13 +24,15 @@ Jira and parallel agents come later. Linux and Windows are both supported target
 ```text
 .claude-plugin/marketplace.json   lists the plugins in this repo
 plugins/delivery/                 the workflow
-tests/check_structure.py          checks manifests and skills
+tools/context-generator/          explains a project to people and agents
+tests/                            structure check and script tests
 ```
 
 ## Check
 
 ```bash
-python3 tests/check_structure.py   # on Windows: python tests/check_structure.py
+python3 tests/check_structure.py          # on Windows, use python
+python3 -m unittest discover -s tests
 ```
 
 ## Licence

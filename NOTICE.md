@@ -1,7 +1,6 @@
 # Credits
 
-This project builds on earlier MIT-licensed work. Nothing has been copied yet.
-When a file is copied or adapted, add it to the table below in the same commit.
+This project builds on earlier MIT-licensed work. When a file is copied or adapted, add it to the table below in the same commit.
 
 ## Sources
 
@@ -15,6 +14,7 @@ When a file is copied or adapted, add it to the table below in the same commit.
 
 | File here | Source file | Source commit |
 |---|---|---|
+| `tools/context-generator/` | `context-project-generator/` in iferdel's fork of claude-code-skills, written there by iferdel | `2109032` |
 
 ## Licence text of the sources
 

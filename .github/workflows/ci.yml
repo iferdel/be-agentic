@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  structure:
+  test:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -17,3 +17,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python tests/check_structure.py
+      - run: python -m unittest discover -s tests -v
