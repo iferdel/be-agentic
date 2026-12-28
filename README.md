@@ -72,4 +72,4 @@ python3 -m unittest discover -s tests
 
 ## Licence
 
-[MIT](LICENSE). See [NOTICE.md](NOTICE.md) for the projects this builds on.
+[MIT](LICENSE)
