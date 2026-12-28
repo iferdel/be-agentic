@@ -95,6 +95,7 @@ updated: 2026-01-31
 - **ticket.search(words):** look through the titles and text of the files in `<dir>`. Return key, title and status.
 - **ticket.get(key):** read `<dir>/<key>.md`.
 - **ticket.create(title, type, body):** the number is the highest existing one plus 1, or 1 for the first; gaps are never reused. If the file already exists when you write it, take the next number. Never overwrite a ticket. Status starts as `todo`.
+- **ticket.update(key, section, text):** replace the text of one section other than Notes, and change `updated`.
 - **ticket.set-status(key, status):** change `status` and `updated`.
 - **ticket.add-note(key, text):** append `### <date>: <subject>` and the text under `## Notes`, and change `updated`.
 

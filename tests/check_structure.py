@@ -55,8 +55,15 @@ def check(root):
     for folder in sorted(root.glob("plugins/*/skills/*")):
         if folder.is_dir() and not (folder / "SKILL.md").is_file():
             errors.append(f"{folder.relative_to(root).as_posix()}: missing SKILL.md")
+    ticket_rules = {}
     for skill in sorted(root.glob("plugins/*/skills/*/SKILL.md")):
         errors += check_skill(skill, root)
+        _, found, rules = skill.read_text(encoding="utf-8").partition("\n## Local tickets\n")
+        if found:
+            ticket_rules[skill.relative_to(root).as_posix()] = rules
+    # Each skill carries its own copy, because reading a separate file needs permission.
+    if len(set(ticket_rules.values())) > 1:
+        errors.append(f"'Local tickets' must be identical in: {', '.join(ticket_rules)}")
     return errors
 
 

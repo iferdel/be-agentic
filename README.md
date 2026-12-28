@@ -8,7 +8,7 @@ A workflow for delivering software with AI agents: plan, build, test, review, an
 |---|---|---|---|
 | 1. Context | The agent reads your code, or interviews you, and writes `docs/context` | You correct it | **Works** |
 | 2. Ticket | One change, with a clear definition of done, saved as a Markdown file | You approve it | **Works** |
-| 3. Plan | The agent proposes how to do it and how to test it | You approve it | Planned |
+| 3. Plan | The agent proposes the steps, and a proof for each "done" item | You approve it | **Works** |
 | 4. Build | The agent writes the code and tests on a branch | | Planned |
 | 5. Review | A second agent, which didn't write the code, checks it | | Planned |
 | 6. Pull request | The agent opens it, and looks into failed CI | You merge | Planned |
@@ -29,7 +29,7 @@ Then open your AI agent **in your own project** and tell it:
 
 On Windows, use `init-context.ps1`. To run it yourself, or to get more files for a bigger project, see the [context generator](tools/context-generator/README.md).
 
-### Create a ticket
+### Create and plan a ticket
 
 In Claude Code, install the plugin once:
 
@@ -39,6 +39,8 @@ In Claude Code, install the plugin once:
 
 Then say what you want, such as "create a ticket for password reset". The agent shows you a draft and saves it only after you say yes. Tickets are files in `tickets/`, meant to be committed with your code.
 
+Next, say "plan ticket APP-1". If the ticket is too vague to plan, the agent helps you fix it first. The approved plan is saved in the ticket's notes.
+
 ## Idea
 
 - **Agnostic core.** Skills don't assume a language, ticket tracker, git host or AI agent. Those are set in a project's config.
@@ -47,7 +49,7 @@ Then say what you want, such as "create a ticket for password reset". The agent 
 
 ## Planned for v0.1
 
-- Plan, build and verify skills
+- Build and verify skills
 - GitHub pull requests
 - Independent review and a readiness check
 - An agent that investigates failed CI
