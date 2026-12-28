@@ -15,6 +15,7 @@ This project builds on earlier MIT-licensed work. When a file is copied or adapt
 | File here | Source file | Source commit |
 |---|---|---|
 | `tools/context-generator/` | `context-project-generator/` in iferdel's fork of claude-code-skills, written there by iferdel | `2109032` |
+| Ticket format in `plugins/delivery/skills/create-ticket/SKILL.md` | `src/shared/backend-local.md` in iferdel's fork of claude-code-skills | `3c43cc7` |
 
 ## Licence text of the sources
 

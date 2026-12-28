@@ -7,7 +7,7 @@ A workflow for delivering software with AI agents: plan, build, test, review, an
 | Step | What happens | Who decides | Status |
 |---|---|---|---|
 | 1. Context | The agent reads your code, or interviews you, and writes `docs/context` | You correct it | **Works** |
-| 2. Ticket | One change, with a clear definition of done | You approve it | Planned |
+| 2. Ticket | One change, with a clear definition of done, saved as a Markdown file | You approve it | **Works** |
 | 3. Plan | The agent proposes how to do it and how to test it | You approve it | Planned |
 | 4. Build | The agent writes the code and tests on a branch | | Planned |
 | 5. Review | A second agent, which didn't write the code, checks it | | Planned |
@@ -29,6 +29,16 @@ Then open your AI agent **in your own project** and tell it:
 
 On Windows, use `init-context.ps1`. To run it yourself, or to get more files for a bigger project, see the [context generator](tools/context-generator/README.md).
 
+### Create a ticket
+
+In Claude Code, install the plugin once:
+
+```text
+/plugin install delivery --marketplace iferdel/be-agentic
+```
+
+Then say what you want, such as "create a ticket for password reset". The agent shows you a draft and saves it only after you say yes. Tickets are files in `tickets/`, meant to be committed with your code.
+
 ## Idea
 
 - **Agnostic core.** Skills don't assume a language, ticket tracker, git host or AI agent. Those are set in a project's config.
@@ -37,7 +47,7 @@ On Windows, use `init-context.ps1`. To run it yourself, or to get more files for
 
 ## Planned for v0.1
 
-- Plan, build and verify skills, with tickets as Markdown files
+- Plan, build and verify skills
 - GitHub pull requests
 - Independent review and a readiness check
 - An agent that investigates failed CI

@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
+LINK = re.compile(r"\]\((?!https?:|mailto:|#)([^)#\s]+)")
 MAX_DESCRIPTION = 1024
 
 
@@ -21,7 +22,8 @@ def load(path, root, errors):
 
 def check_skill(path, root):
     where = path.relative_to(root).as_posix()
-    match = FRONTMATTER.match(path.read_text(encoding="utf-8"))
+    text = path.read_text(encoding="utf-8")
+    match = FRONTMATTER.match(text)
     if not match:
         return [f"{where}: missing frontmatter"]
     pairs = (line.partition(":") for line in match.group(1).splitlines())
@@ -31,6 +33,9 @@ def check_skill(path, root):
         errors.append(f"{where}: name must be '{path.parent.name}'")
     if not 0 < len(fields.get("description", "")) <= MAX_DESCRIPTION:
         errors.append(f"{where}: description must have 1 to {MAX_DESCRIPTION} characters")
+    for link in LINK.findall(text):
+        if not (path.parent / link).exists():
+            errors.append(f"{where}: broken link {link}")
     return errors
 
 
