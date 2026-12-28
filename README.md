@@ -2,7 +2,32 @@
 
 A workflow for delivering software with AI agents: plan, build, test, review, and open a pull request.
 
-**Status: early.** The [context generator](tools/context-generator/README.md) works. The `delivery` plugin has no skills yet.
+## The workflow
+
+| Step | What happens | Who decides | Status |
+|---|---|---|---|
+| 1. Context | The agent reads your code, or interviews you, and writes `docs/context` | You correct it | **Works** |
+| 2. Ticket | One change, with a clear definition of done | You approve it | Planned |
+| 3. Plan | The agent proposes how to do it and how to test it | You approve it | Planned |
+| 4. Build | The agent writes the code and tests on a branch | | Planned |
+| 5. Review | A second agent, which didn't write the code, checks it | | Planned |
+| 6. Pull request | The agent opens it, and looks into failed CI | You merge | Planned |
+
+Do step 1 once per project, then repeat steps 2 to 6 for each change.
+
+## Start
+
+Clone this repo once, anywhere outside your project:
+
+```bash
+git clone https://github.com/iferdel/be-agentic.git ~/be-agentic
+```
+
+Then open your AI agent **in your own project** and tell it:
+
+> Run `~/be-agentic/tools/context-generator/init-context.sh` from the root of this project, then follow the prompt it prints. Ask me about anything you can't find in the repo.
+
+On Windows, use `init-context.ps1`. To run it yourself, or to get more files for a bigger project, see the [context generator](tools/context-generator/README.md).
 
 ## Idea
 
